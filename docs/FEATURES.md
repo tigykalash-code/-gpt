@@ -1,18 +1,18 @@
 # Herobrine: The Watcher — features
 
-## Implemented in 0.2.0
-- Night-time sightings and watching behaviour.
-- The apparition disappears after being stared at.
-- Random distant whispers, radio static, footsteps behind the player and cold breath.
+## Implemented in 0.3.0
+- Three progressive personalities: Watcher, Mimic and Hunter.
+- Sighting-based escalation with persistent player tags.
+- Non-damaging stalking; Herobrine never attacks the player.
+- Whispers, radio static, footsteps behind the player and cold breath.
 - Three original music cues and five original sound effects.
-- Cursed shrine event and Watcher Shard.
+- Cursed shrines, rare abandoned camps and underground ritual rooms.
+- Underground rooms are placed only in existing open caves; the mod does not carve terrain.
+- Mirror Fragment detects nearby apparitions.
+- Warding Charm repels a nearby apparition and consumes one charge.
+- Optional close-encounter sound, disabled by default.
+- Mod Menu configuration screen with global encounter toggle and separate ambient/music volume controls.
+- Settings saved in config/herobrine.json.
 - Twelve custom advancements.
-- All effects stay inside Minecraft.
 
-## Future design backlog
-- Multiple stalking personalities and an escalation system.
-- Rare underground ritual dungeons and abandoned camps.
-- A mirror that detects nearby apparitions.
-- A warding charm with limited charges.
-- Optional jumpscare mode and independent music / sound sliders.
-- A configuration screen and a disable toggle.
+The Hunter stage increases approach pressure but does not deal damage. The charm is a limited-use escape item. All features remain inside Minecraft.

@@ -1,26 +1,33 @@
 # Herobrine: The Watcher
 
-A story-driven horror encounter mod for Minecraft Java 26.3 + Fabric.
+A three-stage atmospheric encounter mod for Minecraft Java 26.3 + Fabric.
 
-## Version 0.2.1
+## Version 0.3.0
 
-### Herobrine behaviour
-- Appears in darkness at a distance and watches the player.
-- Vanishes when stared at for long enough.
-- Random whispers, static, footsteps behind the player and cold breath.
-- Rare close encounters may trigger an original sound sting and a second music cue.
-- Encounters can leave a small cursed shrine and a Watcher Shard.
+### Herobrine's three personalities
+1. **The Watcher** — stays far away, quietly observes and vanishes when stared at.
+2. **The Mimic** — appears closer and uses misleading sounds and movement to confuse the player.
+3. **The Hunter** — closes distance more confidently and creates rare close encounters. It does not attack or damage the player.
 
-### Advancements
-12 custom advancements, from the first sighting to surviving the night, discovering a shrine and collecting relics.
+Progression is based on sightings: stage 2 begins after the third sighting; stage 3 after the sixth. The count is saved in a player tag.
 
-### Original audio
-Three original atmospheric music tracks: Watchful Presence, Approaching Shadow and Ritual Chamber.
-Five original sound effects: Distant Whisper, Radio Static, Cold Breath, Footsteps Behind and Watcher Sting.
-The audio is generated for this mod during the build and is not taken from another game's soundtrack.
+### World events and items
+- Cursed shrines and Watcher Shards.
+- Rare abandoned camps with a Cursed Journal.
+- Rare underground ritual rooms, generated only in already-open caves. The mod does not dig tunnels or replace solid terrain to make space.
+- Mirror Fragment: right-click to sense whether an apparition is nearby.
+- Warding Charm: right-click while an apparition is close to repel it. Each charm item is one charge; stacks hold up to three.
 
-### Privacy and safety
-The mod only uses Minecraft gameplay APIs. It does not scan, modify or delete files, access the browser, clipboard, accounts, system settings or other applications.
+### Configuration
+A config screen is available from the mod's gear button in Mod Menu (optional; install separately).
+- Enable or disable all Herobrine encounters.
+- Toggle the optional close-encounter sound (off by default).
+- Adjust custom ambient sound and music volumes independently.
+
+Settings are saved to config/herobrine.json. In single-player, changes apply to the integrated server. On a dedicated server, configure the server's own file.
+
+### Audio and safety
+Three original music tracks and five original sound effects are generated during the build. The mod only uses Minecraft gameplay APIs and does not interact with files, browsers, accounts or other applications. Herobrine never deals damage.
 
 ## Requirements
 - Minecraft Java 26.3
@@ -28,8 +35,5 @@ The mod only uses Minecraft gameplay APIs. It does not scan, modify or delete fi
 - Fabric API 0.170.0+26.3
 - Java 25
 
-## Build
-Run the Gradle build task. The mod JAR is created in the build/libs directory. GitHub Actions builds it on every push and uploads the JAR as an artifact.
-
-## Install
-Put the mod JAR and matching Fabric API JAR in the Minecraft mods folder.
+## Build and install
+Run Gradle build; the JAR is created in build/libs. Put the JAR and matching Fabric API JAR in the Minecraft mods folder. Install Mod Menu separately to use the config screen.

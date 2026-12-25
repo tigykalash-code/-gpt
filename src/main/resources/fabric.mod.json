@@ -3,18 +3,20 @@
   "id": "herobrine",
   "version": "${version}",
   "name": "Herobrine: The Watcher",
-  "description": "An unsettling Herobrine encounter mod with stalking behaviour, eerie sounds and cursed shrines.",
+  "description": "A three-stage stalking horror encounter mod with custom items, rare structures and configurable audio.",
   "authors": ["tigykalash-code"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.tigykalash.herobrine.HerobrineMod"],
-    "client": ["dev.tigykalash.herobrine.client.HerobrineClient"]
+    "client": ["dev.tigykalash.herobrine.client.HerobrineClient"],
+    "modmenu": ["dev.tigykalash.herobrine.client.HerobrineModMenu"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "suggests": {"modmenu": "*"}
 }

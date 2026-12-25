@@ -2,7 +2,7 @@
 
 A story-driven horror encounter mod for Minecraft Java 26.3 + Fabric.
 
-## Version 0.2.0
+## Version 0.2.1
 
 ### Herobrine behaviour
 - Appears in darkness at a distance and watches the player.

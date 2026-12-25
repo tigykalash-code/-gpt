@@ -1,0 +1,56 @@
+name: Build Infinite Library 26.3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Generate playable Minecraft world
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and validate the world with the official server
+        run: python tools/build_world.py --version 26.3
+
+      - name: Upload playable world
+        uses: actions/upload-artifact@v4
+        with:
+          name: Infinite-Library-Minecraft-26.3
+          path: dist/Infinite-Library-Minecraft-26.3.zip
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Upload standalone datapack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Infinite-Library-Datapack-26.3
+          path: dist/Infinite-Library-Datapack-26.3.zip
+          if-no-files-found: error
+
+      - name: Upload server validation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Infinite-Library-build-log
+          path: dist/server-validation.log
+          if-no-files-found: ignore

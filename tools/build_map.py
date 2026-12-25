@@ -272,8 +272,8 @@ def build(out: Path):
       'tellraw @s {"text":"Система остановлена. На записи последнего сообщения слышен только обычный ветер.","color":"gray"}',
       "playsound minecraft:block.beacon.deactivate ambient @s ~ ~ ~ 0.8 0.8",
       "weather clear 999999","time set day"])
-    write(fn / "data" / "minecraft" / "tags" / "function" / "load.json", ['{"values":["object_zero:load"]}'])
-    write(fn / "data" / "minecraft" / "tags" / "function" / "tick.json", ['{"values":["object_zero:tick"]}'])
+    write(pack / "data" / "minecraft" / "tags" / "function" / "load.json", ['{"values":["object_zero:load"]}'])
+    write(pack / "data" / "minecraft" / "tags" / "function" / "tick.json", ['{"values":["object_zero:tick"]}'])
 
     (out / "README.txt").write_text(
       "ОБЪЕКТ НУЛЬ — Minecraft Java 26.3\\n\\nГотовое сохранение строится workflow из чистого мира 26.3.\\n"

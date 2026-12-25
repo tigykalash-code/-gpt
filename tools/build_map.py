@@ -130,7 +130,7 @@ def build(out: Path):
       f(x,46,-14,x,50,-14,"iron_bars"); b(x,51,-14,"soul_lantern")
     f(-14,46,-8,-7,49,-8,"glass"); f(7,46,-8,14,49,-8,"glass")
     b(-11,45,-11,"barrel"); b(11,45,-11,"barrel")
-    b(-13,53,-10,"chain"); b(13,53,-10,"chain")
+    b(-13,53,-10,"iron_chain[axis=y]"); b(13,53,-10,"iron_chain[axis=y]")
     # Reactor hall and sealed bulkhead.
     f(-10,45,-42,10,45,-25,"polished_blackstone_bricks")
     f(-10,46,-42,-10,52,-25,"deepslate_bricks")
@@ -156,7 +156,7 @@ def build(out: Path):
     f(-8,45,-40,-4,45,-36,"gold_block")
     f(4,45,-40,8,45,-36,"red_nether_bricks")
     b(-6,46,-38,"sea_lantern"); b(6,46,-38,"soul_lantern")
-    for x,z in [(-16,-36),(16,-36),(-16,-16),(16,-16),(0,-40)]: b(x,53,z,"chain")
+    for x,z in [(-16,-36),(16,-36),(-16,-16),(16,-16),(0,-40)]: b(x,53,z,"iron_chain[axis=y]")
     # Exit arch.
     f(-4,64,-53,-3,68,-53,"polished_blackstone_bricks")
     f(3,64,-53,4,68,-53,"polished_blackstone_bricks")

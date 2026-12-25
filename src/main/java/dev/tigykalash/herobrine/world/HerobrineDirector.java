@@ -60,25 +60,24 @@ public final class HerobrineDirector {
             int blockLight = world.getBrightness(LightLayer.BLOCK, player.blockPosition());
             if (!world.isDarkOutside() || blockLight > 8 ||
                     world.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) continue;
-            spawnApparition(world, player, stage);
+            spawnApparition(world, player);
         }
     }
-    private static void spawnApparition(ServerLevel world, ServerPlayer player, int stage) {
+    private static void spawnApparition(ServerLevel world, ServerPlayer player) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         double angle = random.nextDouble(0.0D, Math.PI * 2.0D);
-        double min = stage == 1 ? 25.0D : stage == 2 ? 15.0D : 9.0D;
-        double max = stage == 1 ? 34.0D : stage == 2 ? 23.0D : 16.0D;
-        double distance = random.nextDouble(min, max);
+        double distance = random.nextDouble(9.0D, 34.0D);
         int x = player.blockPosition().getX() + (int)Math.round(Math.cos(angle) * distance);
         int z = player.blockPosition().getZ() + (int)Math.round(Math.sin(angle) * distance);
         BlockPos spawnPos = new BlockPos(x, player.blockPosition().getY(), z);
         if (!world.getBlockState(spawnPos).isAir()) spawnPos = spawnPos.above();
         if (!world.getBlockState(spawnPos).isAir() || !world.getBlockState(spawnPos.above()).isAir()) return;
+
+        int stage = HerobrineProgress.onAppearance(world, player);
         HerobrineEntity entity = new HerobrineEntity(ModEntities.HEROBRINE, world);
         entity.setStage(stage);
         entity.setPos(spawnPos.getX() + 0.5D, spawnPos.getY(), spawnPos.getZ() + 0.5D);
         world.addFreshEntity(entity);
-        HerobrineProgress.onAppearance(world, player);
         world.playSound(null, spawnPos, HerobrineSounds.TRACK_WATCHFUL, SoundSource.MUSIC,
                 0.34F * HerobrineConfig.musicVolume, 1.0F);
         if (stage >= 3 && HerobrineConfig.jumpscareMode && random.nextInt(100) < 22) {

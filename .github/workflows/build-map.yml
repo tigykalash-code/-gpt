@@ -1,0 +1,49 @@
+name: Build Object Zero 26.3 Map
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-map:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Generate datapack
+        run: python tools/build_map.py --output build/ObjectZero
+
+      - name: Build ready-to-import world
+        run: python tools/build_world.py
+
+      - name: Upload ready world
+        uses: actions/upload-artifact@v4
+        with:
+          name: Object-Zero-Minecraft-Java-26.3
+          path: build/Object-Zero-26.3-World.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload datapack and story source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Object-Zero-26.3-Source
+          path: build/ObjectZero/
+          if-no-files-found: error
+          retention-days: 30

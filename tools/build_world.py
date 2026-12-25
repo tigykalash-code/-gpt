@@ -147,6 +147,7 @@ def main() -> None:
     properties = "\n".join([
         "level-name=world",
         "level-type=minecraft:flat",
+        'generator-settings={"biome":"minecraft:plains","layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}]} '.rstrip(),
         "generate-structures=false",
         "level-seed=26032603",
         "gamemode=adventure",

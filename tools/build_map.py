@@ -108,7 +108,7 @@ def build(out: Path):
     for x in (-15,-5,5,15): b(x,69,14,"soul_lantern")
     # Locked lift hatch and ladder shaft.
     f(-1,63,-1,1,63,1,"barrier")
-    f(2,44,0,2,63,0,"polished_deepslate_bricks")
+    f(2,44,0,2,63,0,"deepslate_bricks")
     f(1,45,0,1,62,0,"ladder[facing=west]")
     # Underground service level.
     f(-18,44,-42,18,44,2,"deepslate_tiles")

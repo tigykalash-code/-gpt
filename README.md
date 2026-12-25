@@ -9,7 +9,7 @@ A three-stage atmospheric encounter mod for Minecraft Java 26.3 + Fabric.
 2. **The Mimic** — appears closer and uses misleading sounds and movement to confuse the player.
 3. **The Hunter** — closes distance more confidently and creates rare close encounters. It does not attack or damage the player.
 
-Progression is based on sightings: stage 2 begins after the third sighting; stage 3 after the sixth. The count is saved in a player tag.
+Progression is based on sightings: stage 2 begins after the third sighting; stage 3 after the sixth. The current sighting count is held for the active server session and resets when the server fully stops.
 
 ### World events and items
 - Cursed shrines and Watcher Shards.
@@ -22,7 +22,7 @@ Progression is based on sightings: stage 2 begins after the third sighting; stag
 A config screen is available from the mod's gear button in Mod Menu (optional; install separately).
 - Enable or disable all Herobrine encounters.
 - Toggle the optional close-encounter sound (off by default).
-- Adjust custom ambient sound and music volumes independently.
+- Adjust custom ambient sound and music volumes independently in 10% steps.
 
 Settings are saved to config/herobrine.json. In single-player, changes apply to the integrated server. On a dedicated server, configure the server's own file.
 

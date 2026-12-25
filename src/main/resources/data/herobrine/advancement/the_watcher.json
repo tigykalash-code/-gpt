@@ -9,6 +9,7 @@
     "description": {
       "translate": "advancements.herobrine.the_watcher.description"
     },
+    "background": "minecraft:gui/advancements/backgrounds/stone",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

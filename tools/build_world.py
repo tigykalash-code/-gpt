@@ -64,7 +64,7 @@ def start_and_stop(label, extra_wait):
            "Unknown or incomplete command","Unknown block")
     errors = [line for line in text.splitlines() if any(token in line for token in bad)]
     if errors:
-        raise RuntimeError("Datapack or command errors:\n" + "\n".join(errors))
+        raise RuntimeError("Datapack or command errors:\n" + "\n".join(errors) + "\n\nFULL SERVER LOG TAIL:\n" + text[-16000:])
     return text
 
 def main():

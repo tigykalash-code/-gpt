@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancements.herobrine.ritual_key.title"
+    },
+    "description": {
+      "translate": "advancements.herobrine.ritual_key.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "herobrine:the_watcher",
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:ritual_token"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "sfx.distant_whisper": {"category":"ambient","sounds":[{"name":"herobrine:sfx/distant_whisper"}]},
+  "sfx.radio_static": {"category":"ambient","sounds":[{"name":"herobrine:sfx/radio_static"}]},
+  "sfx.cold_breath": {"category":"ambient","sounds":[{"name":"herobrine:sfx/cold_breath"}]},
+  "sfx.footsteps_behind": {"category":"ambient","sounds":[{"name":"herobrine:sfx/footsteps_behind"}]},
+  "sfx.watcher_sting": {"category":"hostile","sounds":[{"name":"herobrine:sfx/watcher_sting"}]},
+  "music.watchful": {"category":"music","sounds":[{"name":"herobrine:music/watchful_presence","stream":true}]},
+  "music.approaching": {"category":"music","sounds":[{"name":"herobrine:music/approaching_shadow","stream":true}]},
+  "music.ritual": {"category":"music","sounds":[{"name":"herobrine:music/ritual_chamber","stream":true}]}
+}

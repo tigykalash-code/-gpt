@@ -1,0 +1,43 @@
+package dev.tigykalash.herobrine.advancement;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+public final class HerobrineProgress {
+    private static final Map<UUID, Integer> SIGHTINGS = new HashMap<>();
+    private static final Map<UUID, Integer> DEEP_DARK_SECONDS = new HashMap<>();
+    private static final Set<UUID> WITNESSED_NIGHT = new HashSet<>();
+    public static void initialize() {}
+    public static void award(ServerPlayer player, String path) {
+        var advancement = player.level().getServer().getAdvancements().get(
+                Identifier.fromNamespaceAndPath("herobrine", path));
+        if (advancement != null) player.getAdvancements().award(advancement, "completed");
+    }
+    public static void onAppearance(ServerLevel world, ServerPlayer player) {
+        award(player, "the_watcher");
+        WITNESSED_NIGHT.add(player.getUUID());
+        int sightings = SIGHTINGS.merge(player.getUUID(), 1, Integer::sum);
+        if (sightings >= 5) award(player, "five_encounters");
+        if (world.players().size() == 1) award(player, "night_solo");
+    }
+    public static void onWhisper(ServerPlayer player) { award(player, "first_whisper"); }
+    public static void onStatic(ServerPlayer player) { award(player, "first_static"); }
+    public static void onStaredown(ServerPlayer player) { award(player, "staredown"); }
+    public static void onShrine(ServerPlayer player) { award(player, "shrine_found"); }
+    public static void tickPlayer(ServerLevel world, ServerPlayer player) {
+        UUID id = player.getUUID();
+        if (world.isBrightOutside() && WITNESSED_NIGHT.remove(id)) award(player, "dawn_survivor");
+        if (player.getY() < -20.0D
+                && world.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, player.blockPosition()) <= 3) {
+            int seconds = DEEP_DARK_SECONDS.merge(id, 1, Integer::sum);
+            if (seconds >= 60) award(player, "under_roots");
+        } else {
+            DEEP_DARK_SECONDS.remove(id);
+        }
+    }
+    private HerobrineProgress() {}
+}

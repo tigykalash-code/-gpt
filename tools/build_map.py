@@ -18,7 +18,7 @@ def build(out: Path):
     (fn / "ambient").mkdir(parents=True, exist_ok=True)
     (pack / "data" / "minecraft" / "tags" / "function").mkdir(parents=True, exist_ok=True)
 
-    meta = {"pack":{"pack_format":121,"description":"Объект НУЛЬ — хоррор-приключение для Minecraft Java 26.3","supported_formats":{"min_inclusive":121,"max_inclusive":121}}}
+    meta = {"pack":{"description":"Объект НУЛЬ — хоррор-приключение для Minecraft Java 26.3","min_format":[121,0],"max_format":[121,0]}}
     (pack / "pack.mcmeta").write_text(json.dumps(meta, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     for name in ("load","tick"):
         (pack / "data" / "minecraft" / "tags" / "function" / f"{name}.json").write_text(

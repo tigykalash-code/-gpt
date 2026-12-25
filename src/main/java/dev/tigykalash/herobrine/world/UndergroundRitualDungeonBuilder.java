@@ -16,7 +16,6 @@ public final class UndergroundRitualDungeonBuilder {
         int x = player.blockPosition().getX() + random.nextInt(-28, 29);
         int z = player.blockPosition().getZ() + random.nextInt(-28, 29);
         int y = player.blockPosition().getY() - random.nextInt(12, 22);
-        if (y < world.getMinBuildHeight() + 8) return;
         BlockPos base = new BlockPos(x, y, z);
         // Only use existing open caves. The generator never carves through solid terrain.
         for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++)

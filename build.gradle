@@ -14,7 +14,7 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation "com.terraformersmc:modmenu:21.0.3"
+    modImplementation "com.terraformersmc:modmenu:21.0.3"
 }
 tasks.register('generateHerobrineAudio', Exec) { commandLine 'python3', 'tools/generate_audio.py' }
 tasks.named('processResources') {

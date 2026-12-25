@@ -28,9 +28,9 @@ public final class AbandonedCampBuilder {
         world.setBlock(base.offset(2, 1, -1), Blocks.SPRUCE_LOG.defaultBlockState(), 3);
         world.setBlock(base.offset(-2, 1, 1), Blocks.SPRUCE_LOG.defaultBlockState(), 3);
         world.setBlock(base.offset(2, 1, 1), Blocks.SPRUCE_LOG.defaultBlockState(), 3);
-        world.setBlock(base.offset(-1, 2, 0), Blocks.WHITE_WOOL.defaultBlockState(), 3);
-        world.setBlock(base.offset(0, 2, 0), Blocks.WHITE_WOOL.defaultBlockState(), 3);
-        world.setBlock(base.offset(1, 2, 0), Blocks.WHITE_WOOL.defaultBlockState(), 3);
+        world.setBlock(base.offset(-1, 2, 0), Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
+        world.setBlock(base.offset(0, 2, 0), Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
+        world.setBlock(base.offset(1, 2, 0), Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
         world.setBlock(base.offset(0, 1, 2), Blocks.CAMPFIRE.defaultBlockState(), 3);
         world.setBlock(base.offset(2, 1, 2), Blocks.BARREL.defaultBlockState(), 3);
         world.addFreshEntity(new ItemEntity(world, x + 2.5D, y + 1.2D, z + 2.5D,

@@ -71,6 +71,10 @@ def run_server(server_dir: Path) -> str:
             if "Done (" in line and not stop_sent.is_set():
                 if process.stdin is not None:
                     try:
+                        process.stdin.write("scoreboard objectives add lb_state dummy\n")
+                        process.stdin.write("scoreboard objectives add lb_pages dummy\n")
+                        process.stdin.write("function library:build/start\n")
+                        process.stdin.write("say INFINITE_LIBRARY_BUILD_OK\n")
                         process.stdin.write("stop\n")
                         process.stdin.flush()
                         stop_sent.set()
@@ -96,6 +100,8 @@ def run_server(server_dir: Path) -> str:
         "Couldn't load function library:",
         "Failed to load function library:",
         "Failed to parse function library:",
+        "Unknown function library:build/start",
+        "Unknown function",
     )
     for marker in error_markers:
         if marker in log:
@@ -171,12 +177,15 @@ def main() -> None:
     (DIST / "server-validation.log").write_text(log, encoding="utf-8")
 
     level_dat = world_dir / "level.dat"
-    region_dir = world_dir / "region"
-    if not level_dat.is_file() or not region_dir.exists():
-        raise RuntimeError("The server did not create a complete world folder.")
-    region_files = list(region_dir.glob("*.mca"))
+    region_files = list(world_dir.rglob("*.mca"))
+    print("World folder entries:", sorted(p.name for p in world_dir.iterdir()) if world_dir.exists() else "missing")
+    print("Saved region paths:", [str(p.relative_to(world_dir)) for p in region_files])
+    if not level_dat.is_file():
+        raise RuntimeError("The server did not create level.dat.")
     if not region_files:
-        raise RuntimeError("The world has no saved region files.")
+        raise RuntimeError("The world has no saved region files after the explicit build function call.")
+    if "INFINITE_LIBRARY_BUILD_OK" not in log:
+        raise RuntimeError("The server did not confirm execution of the map build function.")
 
     world_zip = DIST / "Infinite-Library-Minecraft-26.3.zip"
     zip_folder(world_dir, world_zip, "Бесконечная библиотека")

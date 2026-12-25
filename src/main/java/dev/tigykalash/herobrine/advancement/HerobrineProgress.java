@@ -21,7 +21,7 @@ public final class HerobrineProgress {
         int sightings = SIGHTINGS.getOrDefault(player.getUUID(), 0);
         return sightings >= 6 ? 3 : sightings >= 3 ? 2 : 1;
     }
-    public static void onAppearance(ServerLevel world, ServerPlayer player) {
+    public static int onAppearance(ServerLevel world, ServerPlayer player) {
         int oldStage = getStage(player);
         int sightings = SIGHTINGS.merge(player.getUUID(), 1, Integer::sum);
         int newStage = sightings >= 6 ? 3 : sightings >= 3 ? 2 : 1;
@@ -33,6 +33,7 @@ public final class HerobrineProgress {
             player.sendSystemMessage(Component.literal("Кажется, он научился подходить ближе."), true);
         else if (newStage > oldStage && newStage == 3)
             player.sendSystemMessage(Component.literal("Теперь он не просто наблюдает."), true);
+        return newStage;
     }
     public static void onWhisper(ServerPlayer player) { award(player, "first_whisper"); }
     public static void onStatic(ServerPlayer player) { award(player, "first_static"); }

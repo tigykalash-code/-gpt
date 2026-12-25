@@ -71,7 +71,7 @@ def corridor(x1: int, x2: int) -> list[str]:
 
 
 def gate(x: int) -> list[str]:
-    return [f"fill {x} -59 -2 {x} -56 2 polished_deepslate_bricks"]
+    return [f"fill {x} -59 -2 {x} -56 2 deepslate_bricks"]
 
 
 def pedestal_lever(x: int, z: int) -> list[str]:

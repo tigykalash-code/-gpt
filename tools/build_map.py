@@ -26,8 +26,8 @@ def build(out: Path):
 
     s = [
       "# One-time construction. Designed for a new superflat world.",
-      "gamerule doDaylightCycle false","gamerule doWeatherCycle false","gamerule doMobSpawning false",
-      "gamerule doInsomnia false","gamerule keepInventory true","gamerule commandBlockOutput false",
+      "gamerule advance_time false","gamerule advance_weather false","gamerule spawn_mobs false",
+      "gamerule spawn_phantoms false","gamerule keep_inventory true","gamerule command_block_output false",
       "difficulty normal","time set midnight","weather thunder 999999","worldborder center 0 0",
       "worldborder set 150","setworldspawn 0 64 48","forceload add -64 -64 64 64",
       "scoreboard players set #core oz_state 0"
